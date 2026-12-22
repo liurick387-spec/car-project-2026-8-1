@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectSpec>
+    <applicability>
+        <when>
+            <context
+                deviceFamily="ARM"
+                deviceId="MSPM0G3507"
+            />
+        </when>
+    </applicability>
+
+    <project
+        title="MSPM0G3507胶囊巡线D点时机与速度锁定修正版"
+        name="shaolu4_D_recovery_CCS"
+        configurations="Debug"
+        toolChain="TICLANG"
+        connection="TIXDS110_Connection.xml"
+        device="MSPM0G3507"
+        ignoreDefaultDeviceSettings="true"
+        ignoreDefaultCCSSettings="true"
+        products="MSPM0-SDK;sysconfig"
+        compilerBuildOptions="
+            -I${PROJECT_ROOT}
+            -I${PROJECT_ROOT}/Hardware
+            -I${PROJECT_ROOT}/Control
+            -I${PROJECT_ROOT}/${ConfigName}
+            -O2
+            @device.opt
+            -I${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/third_party/CMSIS/Core/Include
+            -I${COM_TI_MSPM0_SDK_INSTALL_DIR}/source
+            -gdwarf-3
+            -mcpu=cortex-m0plus
+            -march=thumbv6m
+            -mfloat-abi=soft
+            -mthumb
+            -Wall
+        "
+        linkerBuildOptions="
+            -ldevice.cmd.genlibs
+            -L${COM_TI_MSPM0_SDK_INSTALL_DIR}/source
+            -L${PROJECT_ROOT}
+            -L${PROJECT_BUILD_DIR}/syscfg
+            -Wl,--rom_model
+            -Wl,--warn_sections
+            -L${CG_TOOL_ROOT}/lib
+            -llibc.a
+        "
+        sysConfigBuildOptions="
+            --output .
+            --product ${COM_TI_MSPM0_SDK_INSTALL_DIR}/.metadata/product.json
+            --compiler ticlang
+        "
+        sourceLookupPath="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib"
+        description="MSPM0G3507独立循迹三模式版：模式1按BLS直接以120mm/s启动；模式3按BLS直接以140mm/s启动，通过B点后1秒平滑降至120mm/s；模式2APP保留；D点与原巡线逻辑保持不变。">
+
+        <property name="buildProfile" value="release"/>
+        <property name="isHybrid" value="true"/>
+
+        <file path="../empty.c" targetDirectory="." openOnCreation="true" excludeFromBuild="false" action="copy"/>
+        <file path="../empty.h" targetDirectory="." openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../empty.syscfg" targetDirectory="." openOnCreation="true" excludeFromBuild="false" action="copy"/>
+
+        <file path="../Control/control.c" targetDirectory="Control" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Control/control.h" targetDirectory="Control" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Control/DataScope_DP.c" targetDirectory="Control" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Control/DataScope_DP.h" targetDirectory="Control" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Control/show.c" targetDirectory="Control" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Control/show.h" targetDirectory="Control" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Control/uart_callback.c" targetDirectory="Control" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Control/uart_callback.h" targetDirectory="Control" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+
+        <file path="../Hardware/adc.c" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/adc.h" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/board.c" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/board.h" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/encoder.c" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/encoder.h" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/IR_Module.c" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/IR_Module.h" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/key.c" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/key.h" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/led.c" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/led.h" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/motor.c" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/motor.h" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/oled.c" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/oled.h" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="../Hardware/oledfont.h" targetDirectory="Hardware" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+
+        <file path="../START_HERE_FINAL.txt" targetDirectory="." openOnCreation="true" excludeFromBuild="true" action="copy"/>
+        <file path="../MODIFIED_FILES.txt" targetDirectory="." openOnCreation="false" excludeFromBuild="true" action="copy"/>
+        <file path="../VALIDATION_REPORT.txt" targetDirectory="." openOnCreation="false" excludeFromBuild="true" action="copy"/>
+        <file path="../THIS_VERSION_FIXES.txt" targetDirectory="." openOnCreation="false" excludeFromBuild="true" action="copy"/>
+    </project>
+</projectSpec>
